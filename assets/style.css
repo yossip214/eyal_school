@@ -165,3 +165,11 @@ button.say::before { content: "🔊 "; }
 .subject .num { min-width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 15px; }
 .subject .status { margin-inline-start: auto; font-size: 15px; color: var(--ok); white-space: nowrap; }
 .subject .status.half { color: #b45309; }
+
+/* ציורי שברים */
+.fbar, .fpie { display: block; text-align: center; margin: 6px 0; }
+.fbar.inline, .fpie.inline { display: inline-block; vertical-align: middle; margin: 0 4px; }
+.fbar.inline svg, .fpie.inline svg { display: inline-block !important; margin: 0 !important; }
+.fig-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; align-items: center; margin: 10px 0; }
+.fig-row > div { text-align: center; }
+.swatch { display: inline-block; width: 22px; height: 22px; border-radius: 5px; border: 1px solid #9ca3af; vertical-align: middle; margin-inline-end: 6px; }

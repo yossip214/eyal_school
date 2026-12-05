@@ -67,6 +67,46 @@
     }
   });
 
+  /* ---------- ציור שברים ----------
+     <span class="fbar" data-n="3" data-d="4"></span>  מלבן מחולק ל-4, 3 צבועים
+     <span class="fpie" data-n="3" data-d="4"></span>  עיגול
+     data-w = רוחב בפיקסלים. data-n יכול להיות גדול מ-d (אז מצויר יותר משלם אחד). */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, attrs) {
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.fbar, .fpie'), function (el) {
+    var n = parseInt(el.getAttribute('data-n'), 10), d = parseInt(el.getAttribute('data-d'), 10);
+    var wholes = Math.max(1, Math.ceil(n / d));
+    var fill = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#2563eb';
+    var pie = el.classList.contains('fpie');
+    var size = parseInt(el.getAttribute('data-w') || (pie ? '70' : '220'), 10);
+    for (var w = 0; w < wholes; w++) {
+      var filled = Math.min(d, n - w * d);
+      var svg;
+      if (pie) {
+        svg = svgEl('svg', { width: size, height: size, viewBox: '-1.1 -1.1 2.2 2.2' });
+        for (var i = 0; i < d; i++) {
+          var a0 = 2 * Math.PI * i / d - Math.PI / 2, a1 = 2 * Math.PI * (i + 1) / d - Math.PI / 2;
+          var big = (a1 - a0) > Math.PI ? 1 : 0;
+          var dpath = d === 1 ? 'M -1 0 A 1 1 0 1 1 1 0 A 1 1 0 1 1 -1 0 Z' :
+            'M 0 0 L ' + Math.cos(a0) + ' ' + Math.sin(a0) + ' A 1 1 0 ' + big + ' 1 ' + Math.cos(a1) + ' ' + Math.sin(a1) + ' Z';
+          svg.appendChild(svgEl('path', { d: dpath, fill: i < filled ? fill : '#fff', stroke: '#374151', 'stroke-width': 0.03 }));
+        }
+      } else {
+        var h = 34, cw = size / d;
+        svg = svgEl('svg', { width: size + 2, height: h + 2, viewBox: '-1 -1 ' + (size + 2) + ' ' + (h + 2) });
+        for (var j = 0; j < d; j++) {
+          svg.appendChild(svgEl('rect', { x: j * cw, y: 0, width: cw, height: h, fill: j >= d - filled ? fill : '#fff', stroke: '#374151', 'stroke-width': 1.5 }));
+        }
+      }
+      svg.style.display = 'block'; svg.style.margin = '4px auto';
+      el.appendChild(svg);
+    }
+  });
+
   /* ---------- בדיקת תשובות ---------- */
   function parseNum(s) {
     s = String(s).replace(/[,\s‏‎]/g, '').replace(/[−–]/g, '-').replace(/[×xX]/g, '*');
@@ -96,7 +136,7 @@
   function maxTries(q) {
     if (q.getAttribute('data-tries')) return parseInt(q.getAttribute('data-tries'), 10);
     if (q.getAttribute('data-type') === 'mc') {
-      var n = q.querySelectorAll('.opts li, .opts button').length;
+      var n = q.querySelectorAll('.opts li').length;
       return n <= 2 ? 1 : 2;
     }
     return 3;
@@ -209,6 +249,7 @@
       q._input.disabled = true; q._btn.disabled = true;
     }
     if (s === 'c') setFeedback(q, 'ok', first ? 'נכון!' : 'נכון, בניסיון נוסף.');
+    else if (type === 'mc' && !q.getAttribute('data-show')) setFeedback(q, 'rev', 'התשובה הנכונה מסומנת בירוק.');
     else setFeedback(q, 'rev', 'התשובה הנכונה: ' + correctText(q));
     if (q._hint) q._hint.classList.remove('show');
     if (q._explain) q._explain.classList.add('show');
