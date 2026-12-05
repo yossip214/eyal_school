@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דף ביום – כיתה ד'</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="row"><span class="where">דף ביום – כיתה ד'</span></div></div>
+<main>
+  <h1>הדפים שלי</h1>
+  <p class="lead">כל יום דף אחד. כל דף בנוי מכמה חלקים: קודם הסבר ואחריו שאלות. ✓ מסמן דף שסיימת.</p>
+  <div id="list"></div>
+</main>
+<script src="assets/pages.js"></script>
+<script>
+(function () {
+  var list = document.getElementById('list');
+  function done(id) { try { return JSON.parse(localStorage.getItem('g4:done:' + id)); } catch (e) { return null; } }
+  function started(id) { try { return !!localStorage.getItem('g4:state:' + id); } catch (e) { return false; } }
+  window.SUBJECTS.forEach(function (sub) {
+    var box = document.createElement('div');
+    box.className = 'subject ' + sub.id;
+    box.innerHTML = '<h2>' + sub.title + '</h2><ol></ol>';
+    // צבע לפי מקצוע
+    var colors = { math: ['#2563eb', '#dbeafe'], science: ['#059669', '#d1fae5'], english: ['#ea580c', '#ffedd5'], hebrew: ['#7c3aed', '#ede9fe'] };
+    box.style.setProperty('--accent', colors[sub.id][0]);
+    box.style.setProperty('--accent-soft', colors[sub.id][1]);
+    var ol = box.querySelector('ol');
+    sub.pages.forEach(function (p, i) {
+      var li = document.createElement('li');
+      var n = '<span class="num">' + (i + 1) + '</span>';
+      var titleSpan = '<span' + (sub.id === 'english' ? ' dir="ltr"' : '') + '>' + p.title + '</span>';
+      if (p.ready) {
+        var id = sub.id + '/' + p.file, d = done(id), st = '';
+        if (d) st = '<span class="status">✓ ' + d.good + '/' + d.total + '</span>';
+        else if (started(id)) st = '<span class="status half">בתהליך</span>';
+        li.innerHTML = '<a href="' + id + '">' + n + titleSpan + st + '</a>';
+      } else {
+        li.innerHTML = '<span class="soon">' + n + titleSpan + '<span class="status" style="color:#9ca3af">בקרוב</span></span>';
+      }
+      ol.appendChild(li);
+    });
+    list.appendChild(box);
+  });
+})();
+</script>
+</body>
+</html>

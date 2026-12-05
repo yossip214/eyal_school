@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חשבון 2 – מספרים ראשוניים ופריקים</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="math">
+<div class="topbar">
+  <div class="row"><a href="../index.html">→ כל הדפים</a><span class="where">חשבון · דף 2</span></div>
+  <div class="progress"><div></div></div>
+</div>
+<main>
+<h1>מספרים ראשוניים ופריקים</h1>
+<p class="lead">בערך 30 דקות · 5 חלקים · כדאי להכין דף ועיפרון</p>
+
+<!-- חלק 1 -->
+<section class="step">
+  <h2>מחלקים של מספר</h2>
+  <p><b>מחלק</b> של מספר הוא מספר שמחלק אותו בלי שארית. לדוגמה, 3 הוא מחלק של 12, כי <span class="ltr">12 ÷ 3 = 4</span> בלי שארית. 5 הוא לא מחלק של 12, כי <span class="ltr">12 ÷ 5</span> משאיר שארית.</p>
+  <p>יש דרך לראות את המחלקים: מנסים לסדר 12 ריבועים במלבן מלא, בלי חורים.</p>
+  <figure>
+    <svg viewBox="0 0 330 150" width="330" style="direction:ltr" role="img" aria-label="שלושה מלבנים של 12 ריבועים">
+      <g fill="#dbeafe" stroke="#2563eb" stroke-width="1.5">
+        <!-- 1x12 -->
+        <g transform="translate(10,10)">
+          <rect x="0" y="0" width="18" height="18"/><rect x="18" y="0" width="18" height="18"/><rect x="36" y="0" width="18" height="18"/><rect x="54" y="0" width="18" height="18"/><rect x="72" y="0" width="18" height="18"/><rect x="90" y="0" width="18" height="18"/><rect x="108" y="0" width="18" height="18"/><rect x="126" y="0" width="18" height="18"/><rect x="144" y="0" width="18" height="18"/><rect x="162" y="0" width="18" height="18"/><rect x="180" y="0" width="18" height="18"/><rect x="198" y="0" width="18" height="18"/>
+        </g>
+        <!-- 2x6 -->
+        <g transform="translate(10,50)">
+          <rect x="0" y="0" width="18" height="18"/><rect x="18" y="0" width="18" height="18"/><rect x="36" y="0" width="18" height="18"/><rect x="54" y="0" width="18" height="18"/><rect x="72" y="0" width="18" height="18"/><rect x="90" y="0" width="18" height="18"/>
+          <rect x="0" y="18" width="18" height="18"/><rect x="18" y="18" width="18" height="18"/><rect x="36" y="18" width="18" height="18"/><rect x="54" y="18" width="18" height="18"/><rect x="72" y="18" width="18" height="18"/><rect x="90" y="18" width="18" height="18"/>
+        </g>
+        <!-- 3x4 -->
+        <g transform="translate(160,50)">
+          <rect x="0" y="0" width="18" height="18"/><rect x="18" y="0" width="18" height="18"/><rect x="36" y="0" width="18" height="18"/><rect x="54" y="0" width="18" height="18"/>
+          <rect x="0" y="18" width="18" height="18"/><rect x="18" y="18" width="18" height="18"/><rect x="36" y="18" width="18" height="18"/><rect x="54" y="18" width="18" height="18"/>
+          <rect x="0" y="36" width="18" height="18"/><rect x="18" y="36" width="18" height="18"/><rect x="36" y="36" width="18" height="18"/><rect x="54" y="36" width="18" height="18"/>
+        </g>
+      </g>
+      <g font-size="14" fill="#1f2937" font-family="sans-serif">
+        <text x="10" y="44">1 × 12</text>
+        <text x="40" y="105">2 × 6</text>
+        <text x="175" y="125">3 × 4</text>
+      </g>
+    </svg>
+    <figcaption>12 ריבועים אפשר לסדר בשלושה סוגים של מלבנים</figcaption>
+  </figure>
+  <p>הצלעות של המלבנים הן המחלקים של 12: <b>1, 2, 3, 4, 6, 12</b>. בסך הכול יש ל-12 שישה מחלקים.</p>
+
+  <div class="q" data-type="mc" data-answer="2">
+    <p class="q-text">איזה מהמספרים הבאים הוא מחלק של 35?</p>
+    <ol class="opts"><li>3</li><li>5</li><li>6</li><li>8</li></ol>
+    <div class="explain"><span class="ltr">35 ÷ 5 = 7</span> בלי שארית. המחלקים של 35 הם 1, 5, 7, 35.</div>
+  </div>
+
+  <div class="q" data-type="num" data-answer="6">
+    <p class="q-text">כמה מחלקים יש למספר 18?</p>
+    <div class="hint">חפש זוגות שהמכפלה שלהם היא 18: 1 × 18, 2 × ?, 3 × ? ... ספור את כל המספרים שמצאת.</div>
+    <div class="explain">1 × 18, 2 × 9, 3 × 6. המחלקים הם 1, 2, 3, 6, 9, 18, כלומר 6 מחלקים.</div>
+  </div>
+
+  <div class="q" data-type="num" data-answer="2">
+    <p class="q-text">את 7 ריבועים אפשר לסדר רק בשורה אחת (1 × 7). כמה מחלקים יש ל-7?</p>
+    <div class="explain">רק 2: המספר 1 והמספר 7 עצמו.</div>
+  </div>
+</section>
+
+<!-- חלק 2 -->
+<section class="step hidden">
+  <h2>ראשוני או פריק?</h2>
+  <div class="box info">
+    <p style="margin:0"><b>מספר ראשוני</b> הוא מספר שיש לו <b>בדיוק שני</b> מחלקים: 1 והמספר עצמו. לדוגמה: 2, 3, 5, 7, 11.</p>
+    <p style="margin:8px 0 0"><b>מספר פריק</b> הוא מספר שיש לו <b>יותר</b> משני מחלקים. לדוגמה: 4, 6, 12, 18.</p>
+  </div>
+  <p>ומה עם <b>1</b>? יש לו רק מחלק אחד (1 עצמו), ולכן הוא <b>לא ראשוני ולא פריק</b>.</p>
+  <p>שאלה טובה: למה 2 הוא <b>המספר הזוגי היחיד</b> שהוא ראשוני? כי כל מספר זוגי אחר מתחלק ב-1, ב-2 ובעצמו, וזה כבר שלושה מחלקים.</p>
+
+  <div class="q" data-type="mc" data-answer="3">
+    <p class="q-text">איזה מהמספרים הבאים הוא ראשוני?</p>
+    <ol class="opts"><li>21</li><li>27</li><li>29</li><li>33</li></ol>
+    <div class="explain">21 = 3 × 7, 27 = 3 × 9, 33 = 3 × 11. ל-29 אין מחלקים חוץ מ-1 ומ-29.</div>
+  </div>
+
+  <div class="q" data-type="mc" data-answer="2">
+    <p class="q-text">51 הוא...</p>
+    <ol class="opts"><li>ראשוני</li><li>פריק</li></ol>
+    <div class="explain">51 = 3 × 17, ולכן הוא פריק. הרבה אנשים טועים בזה, כי 51 "נראה" ראשוני.</div>
+  </div>
+
+  <div class="q" data-type="num" data-answer="8">
+    <p class="q-text">כמה מספרים ראשוניים יש בין 1 ל-20?</p>
+    <div class="hint">עבור על המספרים אחד אחד. אל תשכח את 2, ואל תספור את 1.</div>
+    <div class="explain">2, 3, 5, 7, 11, 13, 17, 19, כלומר 8 מספרים.</div>
+  </div>
+</section>
+
+<!-- חלק 3 -->
+<section class="step hidden">
+  <h2>הנפה של ארטוסתנס</h2>
+  <p>לפני יותר מ-2,200 שנה חי ביוון ובמצרים מדען בשם <b>ארטוסתנס</b>. הוא המציא דרך פשוטה למצוא את כל המספרים הראשוניים עד מספר מסוים. קוראים לה "<b>נפה</b>", כי היא מסננת החוצה את המספרים הפריקים.</p>
+  <ol>
+    <li>מחק את 1.</li>
+    <li>2 הוא ראשוני. סמן אותו, ומחק את כל הכפולות שלו: 4, 6, 8, ...</li>
+    <li>המספר הבא שלא נמחק הוא 3. הוא ראשוני. סמן אותו, ומחק את הכפולות שלו: 6, 9, 12, ...</li>
+    <li>המשך כך: בכל פעם קח את המספר הבא שלא נמחק, סמן אותו, ומחק את הכפולות שלו.</li>
+  </ol>
+  <div class="box try">נסה כאן על המספרים 1 עד 50. לחיצה אחת מוחקת מספר (אפור), לחיצה שנייה מסמנת אותו כראשוני (ירוק), ולחיצה שלישית מנקה.
+    <div class="grid100" data-n="50"></div>
+  </div>
+
+  <div class="q" data-type="num" data-answer="15">
+    <p class="q-text">אחרי שסיימת: כמה מספרים ראשוניים יש בין 1 ל-50?</p>
+    <div class="hint">אחרי שמחקת את הכפולות של 2, 3, 5 ו-7, כל מה שנשאר (חוץ מ-1) הוא ראשוני. ספור את הירוקים.</div>
+    <div class="explain">2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, כלומר 15 מספרים.</div>
+  </div>
+
+  <div class="q" data-type="mc" data-answer="3">
+    <p class="q-text">כשמחקת את הכפולות של 7, מה היה המספר הראשון שמחקת <b>לראשונה</b>, כלומר שלא נמחק כבר קודם בגלל 2, 3 או 5?</p>
+    <ol class="opts"><li>14</li><li>21</li><li>49</li><li>35</li></ol>
+    <div class="explain">14 = 2 × 7 ו-28 = 4 × 7 כבר נמחקו בגלל 2. 21 ו-42 נמחקו בגלל 3, ו-35 נמחק בגלל 5. הראשון שנשאר הוא 49 = 7 × 7.</div>
+  </div>
+
+  <div class="q challenge" data-type="open">
+    <p class="q-text">מהשאלה הקודמת: למה בנפה של 1 עד 50 לא צריך בכלל למחוק כפולות של 11?</p>
+    <div class="explain">הכפולה הראשונה של 11 שעוד לא נמחקה היא 11 × 11 = 121, וזה כבר יותר מ-50. כל כפולה קטנה יותר (22, 33, 44) כבר נמחקה בגלל 2 או 3. לכן מספיק למחוק כפולות של מספרים שהריבוע שלהם קטן מהמספר האחרון בלוח.</div>
+  </div>
+</section>
+
+<!-- חלק 4 -->
+<section class="step hidden">
+  <h2>פירוק לגורמים ראשוניים</h2>
+  <p>כל מספר פריק אפשר לכתוב <b>כמכפלה של מספרים ראשוניים</b>. עושים את זה עם "עץ גורמים":</p>
+  <figure>
+    <svg viewBox="0 0 260 190" width="260" style="direction:ltr" role="img" aria-label="עץ גורמים של 60">
+      <g stroke="#2563eb" stroke-width="2">
+        <line x1="130" y1="30" x2="80" y2="70"/><line x1="130" y1="30" x2="180" y2="70"/>
+        <line x1="80" y1="90" x2="50" y2="130"/><line x1="80" y1="90" x2="110" y2="130"/>
+        <line x1="180" y1="90" x2="150" y2="130"/><line x1="180" y1="90" x2="210" y2="130"/>
+      </g>
+      <g font-family="sans-serif" font-size="20" text-anchor="middle">
+        <text x="130" y="24" font-weight="700">60</text>
+        <text x="80" y="88">6</text><text x="180" y="88">10</text>
+        <text x="50" y="150" fill="#15803d" font-weight="700">2</text><text x="110" y="150" fill="#15803d" font-weight="700">3</text>
+        <text x="150" y="150" fill="#15803d" font-weight="700">2</text><text x="210" y="150" fill="#15803d" font-weight="700">5</text>
+        <text x="130" y="182" font-size="18">60 = 2 × 2 × 3 × 5</text>
+      </g>
+    </svg>
+  </figure>
+  <p>מפרקים כל מספר לשני גורמים, עד שכל הענפים מגיעים למספרים ראשוניים (בירוק).</p>
+  <div class="box deep">גם אם תתחיל אחרת, למשל 60 = 4 × 15, בסוף תגיע <b>לאותם</b> ראשוניים בדיוק: 2, 2, 3, 5. לכל מספר יש רק פירוק אחד לגורמים ראשוניים. בגלל זה אומרים שהמספרים הראשוניים הם "אבני הבניין" של כל המספרים.</div>
+
+  <div class="q" data-type="num" data-answer="7">
+    <p class="q-text">השלם: <span class="ltr">84 = 2 × 2 × 3 × ?</span></p>
+    <div class="explain">2 × 2 × 3 = 12, ו-<span class="ltr">84 ÷ 12 = 7</span>. ו-7 הוא ראשוני.</div>
+  </div>
+
+  <div class="q" data-type="mc" data-answer="2">
+    <p class="q-text">מה הפירוק של 45 לגורמים ראשוניים?</p>
+    <ol class="opts"><li class="ltr">5 × 9</li><li class="ltr">3 × 3 × 5</li><li class="ltr">3 × 15</li><li class="ltr">1 × 45</li></ol>
+    <div class="explain">9 ו-15 הם לא ראשוניים, ולכן צריך להמשיך לפרק: 45 = 5 × 9 = 5 × 3 × 3.</div>
+  </div>
+
+  <div class="q" data-type="num" data-answer="210">
+    <p class="q-text">מה המספר שהגורמים הראשוניים שלו הם 2, 3, 5 ו-7, כל אחד פעם אחת?</p>
+    <div class="explain">2 × 3 × 5 × 7 = 6 × 35 = 210.</div>
+  </div>
+
+  <div class="q" data-type="num" data-answer="3" data-placeholder="כמה פעמים?">
+    <p class="q-text">בפירוק של 72 לגורמים ראשוניים, כמה פעמים מופיע המספר 2?</p>
+    <div class="hint">72 = 8 × 9. פרק כל אחד מהם.</div>
+    <div class="explain">72 = 8 × 9 = (2 × 2 × 2) × (3 × 3). המספר 2 מופיע 3 פעמים.</div>
+  </div>
+</section>
+
+<!-- חלק 5 -->
+<section class="step hidden">
+  <h2>בדיקה: האם המספר ראשוני?</h2>
+  <p>כדי לבדוק אם מספר הוא ראשוני, לא צריך לנסות לחלק אותו בכל המספרים. מספיק לנסות לחלק <b>רק במספרים ראשוניים</b>, ורק עד שמגיעים לראשוני שהריבוע שלו גדול מהמספר.</p>
+  <p>לדוגמה, כדי לבדוק את 91 מספיק לנסות את 2, 3, 5 ו-7 (כי 11 × 11 = 121, וזה כבר יותר מ-91). כשמנסים את 7 מגלים ש-91 = 7 × 13, ולכן 91 פריק.</p>
+
+  <div class="q challenge" data-type="mc" data-answer="1">
+    <p class="q-text">האם 101 הוא מספר ראשוני?</p>
+    <ol class="opts"><li>כן, ראשוני</li><li>לא, פריק</li></ol>
+    <div class="explain">מנסים לחלק ב-2, 3, 5 ו-7. אף אחד מהם לא מחלק את 101 בלי שארית (101 = 7 × 14 + 3). את 11 כבר לא צריך לבדוק, כי 11 × 11 = 121, וזה יותר מ-101. לכן 101 ראשוני.</div>
+  </div>
+
+  <div class="q challenge" data-type="num" data-answer="7">
+    <p class="q-text">119 הוא מספר פריק. מה הגורם הראשוני הקטן ביותר שלו?</p>
+    <div class="hint">נסה לחלק ב-2, ב-3, ב-5 וב-7, לפי הסדר.</div>
+    <div class="explain">119 = 7 × 17.</div>
+  </div>
+
+  <div class="box deep">
+    <p style="margin-top:0"><b>האם המספרים הראשוניים נגמרים מתישהו?</b> לפני כ-2,300 שנה הוכיח המתמטיקאי <b>אוקלידס</b> שלא: יש אינסוף מספרים ראשוניים.</p>
+    <p>הנה הרעיון של ההוכחה: נניח שיש רק הראשוניים 2, 3 ו-5. נכפול אותם ונוסיף 1: 2 × 3 × 5 + 1 = 31. אם מחלקים את 31 ב-2, ב-3 או ב-5, תמיד נשארת שארית 1. לכן או ש-31 בעצמו ראשוני, או שיש לו גורם ראשוני חדש שלא היה ברשימה. זה עובד עם כל רשימה של ראשוניים, ולכן הרשימה אף פעם לא שלמה.</p>
+    <p style="margin-bottom:0">מחשבים מחפשים ראשוניים ענקיים. בשנת 2024 נמצא ראשוני שיש לו יותר מ-41 מיליון ספרות. גם האבטחה באינטרנט (למשל כשקונים משהו באתר) מבוססת על ראשוניים גדולים: קל לכפול שני ראשוניים גדולים, אבל קשה מאוד לגלות מאילו ראשוניים בנו את המכפלה.</p>
+  </div>
+
+  <div class="q" data-type="open">
+    <p class="q-text">לפי ההסבר של אוקלידס: קח את הראשוניים 2, 3, 5, 7. מה המספר שמקבלים כשכופלים אותם ומוסיפים 1? האם הוא מתחלק ב-2, ב-3, ב-5 או ב-7?</p>
+    <div class="explain">2 × 3 × 5 × 7 + 1 = 211. כשמחלקים אותו בכל אחד מהם נשארת שארית 1. (211 הוא בעצמו מספר ראשוני.)</div>
+  </div>
+</section>
+</main>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>
